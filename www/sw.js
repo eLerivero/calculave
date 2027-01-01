@@ -1,6 +1,6 @@
 // Service Worker para CalculaVE (Offline-First, Zero-CDN)
 
-const CACHE_NAME = 'calculave-v1.10';
+const CACHE_NAME = 'calculave-v1.11';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

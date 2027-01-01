@@ -2940,6 +2940,7 @@
                 <div class="share-options-row">
                     <button type="button" class="tool-toggle active" id="btnShareOptRate" onclick="alternarOpcionCompartir('rate')">✓ Mostrar tasa</button>
                     <button type="button" class="tool-toggle active" id="btnShareOptFormats" onclick="alternarOpcionCompartir('formats')">✓ Formatos de copia</button>
+                    <button type="button" class="tool-toggle active" id="btnShareOptAppLink" onclick="alternarOpcionCompartir('applink')">✓ Enlace app</button>
                 </div>
 
                 <!-- Vista previa en vivo -->
@@ -4708,9 +4709,11 @@
         // ==========================================
         // 5. COMPARTIR RESULTADO (MODAL PRO + RECIBO PNG OFFLINE)
         // ==========================================
+        const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.elerivero.calculave';
         let shareMode = 'cobro'; // 'cobro' | 'p2p' | 'corto'
         let shareIncludeRate = true;
         let shareIncludeFormats = true;
+        let shareIncludeAppLink = true;
 
         function compartirResultado() {
             vibrar(15);
@@ -4764,6 +4767,13 @@
                     btn.classList.toggle('active', shareIncludeFormats);
                     btn.textContent = (shareIncludeFormats ? '✓ ' : '') + 'Formatos de copia';
                 }
+            } else if (opt === 'applink') {
+                shareIncludeAppLink = !shareIncludeAppLink;
+                const btn = document.getElementById('btnShareOptAppLink');
+                if (btn) {
+                    btn.classList.toggle('active', shareIncludeAppLink);
+                    btn.textContent = (shareIncludeAppLink ? '✓ ' : '') + 'Enlace app';
+                }
             }
             actualizarVistaPreviaCompartir();
         }
@@ -4772,10 +4782,13 @@
             if (!lastCalculation) return '';
             const c = lastCalculation;
             const monedaCod = (c.fuente === 'eur') ? 'EUR' : ((c.fuente === 'usdt') ? 'USDT' : 'USD');
+            const appFooter = shareIncludeAppLink
+                ? `\n\nCalculado con *CalculaVE* · Descárgala gratis:\n${PLAY_STORE_URL}`
+                : '';
 
             if (shareMode === 'corto') {
                 const tasaStr = shareIncludeRate ? ` (${c.nombreFuente}: ${c.tasa.toFixed(2)} Bs)` : '';
-                return `Total: ${c.simboloMoneda}${c.totalPagarUSD.toFixed(2)} = ${formatearMoneda(c.totalPagarBS)} Bs${tasaStr}`;
+                return `Total: ${c.simboloMoneda}${c.totalPagarUSD.toFixed(2)} = ${formatearMoneda(c.totalPagarBS)} Bs${tasaStr}${appFooter}`;
             }
 
             if (shareMode === 'p2p') {
@@ -4788,7 +4801,7 @@
                 if (shareIncludeRate) {
                     txt += `• *Tasa (${c.nombreFuente}):* ${c.tasa.toFixed(2)} Bs\n`;
                 }
-                return txt.trim();
+                return (txt.trim() + appFooter).trim();
             }
 
             // Modo 'cobro' (Comercial profesional)
@@ -4812,7 +4825,7 @@
             if (shareIncludeRate) {
                 txt += `• *Tasa (${c.nombreFuente}):* ${c.tasa.toFixed(2)} Bs`;
             }
-            return txt.trim();
+            return (txt.trim() + appFooter).trim();
         }
 
         function actualizarVistaPreviaCompartir() {
