@@ -1,8 +1,14 @@
 package com.elerivero.calculave;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -28,11 +34,16 @@ import com.google.android.play.core.appupdate.AppUpdateOptions;
 import com.google.android.play.core.install.model.AppUpdateType;
 import com.google.android.play.core.install.model.InstallStatus;
 import com.google.android.play.core.install.model.UpdateAvailability;
+import com.google.android.play.core.review.ReviewInfo;
+import com.google.android.play.core.review.ReviewManager;
+import com.google.android.play.core.review.ReviewManagerFactory;
 
 public class MainActivity extends BridgeActivity {
 
     private static final int COLOR_LIGHT_BG = Color.parseColor("#F7F9FC");
     private static final int COLOR_DARK_BG = Color.parseColor("#060A14");
+    private static final String WHATSAPP_PKG = "com.whatsapp";
+    private static final String WHATSAPP_BUSINESS_PKG = "com.whatsapp.w4b";
 
     private ViewGroup rootContainer;
     private WebView appWebView;
@@ -76,7 +87,7 @@ public class MainActivity extends BridgeActivity {
         // Endurecimiento explícito del WebView (defensa en profundidad)
         hardenWebViewSettings(appWebView);
 
-        // Puente nativo ligero para sincronizar barras del sistema y modo Debug de AdMob
+        // Puente nativo ligero para tema, modo Debug, WhatsApp directo y Play Review
         appWebView.addJavascriptInterface(new NativeUxBridge(), "CalculaVENative");
 
         View parent = (View) appWebView.getParent();
@@ -181,6 +192,110 @@ public class MainActivity extends BridgeActivity {
             );
         } catch (Exception ignored) {
             // No interrumpir el arranque de la calculadora si falla el flujo de actualización
+        }
+    }
+
+    private boolean isPackageInstalled(String packageName) {
+        try {
+            getPackageManager().getPackageInfo(packageName, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+
+    private String resolveInstalledWhatsAppPackage() {
+        if (isPackageInstalled(WHATSAPP_PKG)) return WHATSAPP_PKG;
+        if (isPackageInstalled(WHATSAPP_BUSINESS_PKG)) return WHATSAPP_BUSINESS_PKG;
+        return null;
+    }
+
+    private void copyToNativeClipboard(String text) {
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard != null && text != null) {
+            clipboard.setPrimaryClip(ClipData.newPlainText("CalculaVE", text));
+        }
+    }
+
+    private void launchDirectWhatsAppShare(String text) {
+        if (text == null || text.trim().isEmpty()) return;
+        copyToNativeClipboard(text);
+
+        String waPkg = resolveInstalledWhatsAppPackage();
+        Intent sendIntent = new Intent(Intent.ACTION_SEND);
+        sendIntent.setType("text/plain");
+        sendIntent.putExtra(Intent.EXTRA_TEXT, text);
+
+        if (waPkg != null) {
+            sendIntent.setPackage(waPkg);
+            try {
+                startActivity(sendIntent);
+                return;
+            } catch (Exception ignored) {
+                sendIntent.setPackage(null);
+            }
+        }
+
+        try {
+            startActivity(Intent.createChooser(sendIntent, "Compartir con..."));
+        } catch (Exception ignored) {
+            // El texto ya quedó copiado en el portapapeles
+        }
+    }
+
+    private void launchWhatsAppDirectChat(String phoneDigits, String text) {
+        if (text != null && !text.trim().isEmpty()) {
+            copyToNativeClipboard(text);
+        }
+        String cleanPhone = phoneDigits != null ? phoneDigits.replaceAll("[^0-9]", "") : "";
+        String url = "https://wa.me/" + cleanPhone + "?text=" + Uri.encode(text != null ? text : "");
+        Intent viewIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+
+        String waPkg = resolveInstalledWhatsAppPackage();
+        if (waPkg != null) {
+            viewIntent.setPackage(waPkg);
+            try {
+                startActivity(viewIntent);
+                return;
+            } catch (Exception ignored) {
+                viewIntent.setPackage(null);
+            }
+        }
+
+        try {
+            startActivity(viewIntent);
+        } catch (Exception ignored) {
+            // Fallback seguro si no hay navegador o WhatsApp
+        }
+    }
+
+    private void launchPlayStoreReview() {
+        try {
+            ReviewManager manager = ReviewManagerFactory.create(this);
+            manager.requestReviewFlow().addOnCompleteListener(task -> {
+                if (task.isSuccessful() && task.getResult() != null) {
+                    ReviewInfo reviewInfo = task.getResult();
+                    manager.launchReviewFlow(this, reviewInfo);
+                } else {
+                    openPlayStoreListing();
+                }
+            });
+        } catch (Exception e) {
+            openPlayStoreListing();
+        }
+    }
+
+    private void openPlayStoreListing() {
+        String pkg = getPackageName();
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + pkg)));
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("https://play.google.com/store/apps/details?id=" + pkg)));
+            } catch (Exception ignored) {
+                // Sin navegador disponible
+            }
         }
     }
 
@@ -311,6 +426,24 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface
         public void setSystemBarsTheme(boolean isLight) {
             runOnUiThread(() -> applySystemBarsTheme(isLight));
+        }
+
+        @SuppressWarnings("unused")
+        @JavascriptInterface
+        public void shareToWhatsApp(String text) {
+            runOnUiThread(() -> launchDirectWhatsAppShare(text));
+        }
+
+        @SuppressWarnings("unused")
+        @JavascriptInterface
+        public void openWhatsAppChat(String phoneDigits, String text) {
+            runOnUiThread(() -> launchWhatsAppDirectChat(phoneDigits, text));
+        }
+
+        @SuppressWarnings("unused")
+        @JavascriptInterface
+        public void requestInAppReview() {
+            runOnUiThread(() -> launchPlayStoreReview());
         }
     }
 }

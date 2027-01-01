@@ -57,4 +57,10 @@
          CalculaVE no ejecuta tareas de larga duración en primer plano ni servicios continuos,
          evitando el rechazo y formulario de justificación de Google Play en API 34+. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
+
+    <!-- Visibilidad de paquetes para compartir directo a WhatsApp / WhatsApp Business en Android 11+ -->
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+    </queries>
 </manifest>
