@@ -4936,7 +4936,7 @@
                 mostrarToast('Escribe tu comentario o sugerencia primero', 'error');
                 return null;
             }
-            return `*${feedbackTipo} · CalculaVE v1.2.0*\n` +
+            return `*${feedbackTipo} · CalculaVE v1.2.1*\n` +
                    `• *Calificación:* ${feedbackEstrellas}/5\n` +
                    `• *Mensaje:* ${msg}`;
         }
@@ -4966,8 +4966,8 @@
                 mostrarToast('Escribe tu comentario o sugerencia primero', 'error');
                 return;
             }
-            const subject = encodeURIComponent(`[CalculaVE v1.2.0] ${feedbackTipo} (${feedbackEstrellas}/5)`);
-            const body = encodeURIComponent(`Tipo: ${feedbackTipo}\nCalificación: ${feedbackEstrellas}/5\nVersión: 1.2.0\n\nMensaje:\n${msg}`);
+            const subject = encodeURIComponent(`[CalculaVE v1.2.1] ${feedbackTipo} (${feedbackEstrellas}/5)`);
+            const body = encodeURIComponent(`Tipo: ${feedbackTipo}\nCalificación: ${feedbackEstrellas}/5\nVersión: 1.2.1\n\nMensaje:\n${msg}`);
             const input = document.getElementById('feedbackMessageInput');
             if (input) input.value = '';
             cerrarModalComentarios();

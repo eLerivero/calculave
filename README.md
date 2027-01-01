@@ -1,7 +1,7 @@
 # CalculaVE · Calculadora Venezolana de Porcentajes, Tasas & IVA
 
 [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-emerald.svg)](LICENSE)
-[![Versión](https://img.shields.io/badge/Versión-1.2.0-10b981.svg)](package.json)
+[![Versión](https://img.shields.io/badge/Versión-1.2.1-10b981.svg)](package.json)
 [![Autor](https://img.shields.io/badge/Autor-Luis%20David%20Rivero%20Carmona-blue.svg)](https://github.com/eLerivero)
 [![GitHub](https://img.shields.io/badge/GitHub-@eLerivero-181717?logo=github)](https://github.com/eLerivero)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Luis%20Rivero-0A66C2?logo=linkedin)](https://www.linkedin.com/in/luis-rivero-b88603241/)

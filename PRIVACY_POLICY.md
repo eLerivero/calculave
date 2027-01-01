@@ -1,7 +1,7 @@
 # Política de Privacidad y Seguridad · CalculaVE
 
 **Última actualización:** 1 de enero de 2027
-**Versión de la Aplicación:** 1.2.0 (`versionCode 3`)
+**Versión de la Aplicación:** 1.2.1 (`versionCode 4`)
 **Aplicación:** CalculaVE (Calculadora Multimoneda, Porcentajes y Tasas de Venezuela)
 **ID de Paquete:** `com.elerivero.calculave`
 **Desarrollador y Titular:** Luis David Rivero Carmona (@eLerivero)
