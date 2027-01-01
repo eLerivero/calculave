@@ -1,7 +1,6 @@
-// Service Worker para Calculadora Lr Premium
-// Garantiza funcionamiento 100% Offline (Sin CDN ni conexión)
+// Service Worker para CalculaVE (Offline-First, Zero-CDN)
 
-const CACHE_NAME = 'calculave-v1.1';
+const CACHE_NAME = 'calculave-v1.9';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -43,10 +42,12 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Peticiones: Estrategia Cache First (Offline First)
+// Peticiones: Network-Only para APIs externas, Cache-First para assets propios
 self.addEventListener('fetch', (event) => {
-  // Ignorar peticiones no HTTP/HTTPS o esquemas especiales (e.g. chrome-extension)
   if (!event.request.url.startsWith('http')) return;
+  const reqUrl = new URL(event.request.url);
+  // Nunca interceptar ni cachear llamadas a APIs externas de tasas
+  if (reqUrl.origin !== self.location.origin) return;
 
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {

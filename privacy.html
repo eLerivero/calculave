@@ -152,12 +152,12 @@
                 <b>Identificador de Aplicación:</b> <code>com.elerivero.calculave</code><br>
                 <b>Repositorio Oficial:</b> <a href="https://github.com/eLerivero/calculave" target="_blank" rel="noopener noreferrer">github.com/eLerivero/calculave</a><br>
                 <b>Perfiles:</b> <a href="https://github.com/eLerivero" target="_blank" rel="noopener noreferrer">GitHub (@eLerivero)</a> · <a href="https://www.linkedin.com/in/luis-rivero-b88603241/" target="_blank" rel="noopener noreferrer">LinkedIn</a><br>
-                <b>Última actualización:</b> 23 de noviembre de 2026 · Versión 1.0.0
+                <b>Última actualización:</b> 1 de enero de 2027 · Versión 1.2.0
             </div>
         </div>
 
         <div class="box">
-            🛡️ <b>Compromiso de Privacidad y Transparencia:</b> <strong>CalculaVE</strong> respeta profundamente tu privacidad. El desarrollador titular opera bajo la arquitectura <em>Zero-Telemetry / Offline-First</em>: <strong>no opera servidores propios ni bases de datos para recopilar o almacenar tus cálculos, importes o historial numérico</strong>. Todo tu uso de cálculo permanece exclusivamente en tu dispositivo móvil. No obstante, para actualizar las tasas de cambio y monetizar con anuncios, la app se comunica con servicios de terceros (detallados en las secciones 3 y 5) que procesan datos técnicos conforme a sus propias políticas.
+            <b>Compromiso de Privacidad y Transparencia:</b> <strong>CalculaVE</strong> respeta profundamente tu privacidad. El desarrollador titular opera bajo la arquitectura <em>Zero-Telemetry / Offline-First</em>: <strong>no opera servidores propios ni bases de datos para recopilar o almacenar tus cálculos, importes o historial numérico</strong>. Todo tu uso de cálculo permanece exclusivamente en tu dispositivo móvil (con bloqueo de respaldo en la nube y transferencia D2D mediante <code>allowBackup="false"</code> y <code>dataExtractionRules</code>). No obstante, para actualizar las tasas de cambio y monetizar con anuncios, la app se comunica con servicios de terceros (detallados en las secciones 3 y 5) que procesan datos técnicos conforme a sus propias políticas.
         </div>
 
         <h2>1. Información que NO recopilamos</h2>
@@ -183,14 +183,14 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><code>calculave_rates_v1</code></td>
-                        <td>Guarda en caché los valores numéricos de las tasas (BCV, Paralelo, Euro, USDT) y la fecha de última actualización.</td>
+                        <td><code>lr_multicurrency_rates_v1</code></td>
+                        <td>Guarda en caché local los valores numéricos de las tasas (BCV USD, Euro BCV, Paralelo, USDT Binance P2P y tasa manual) junto con la marca de tiempo de actualización.</td>
                         <td>Local en el dispositivo. Persiste hasta nueva sincronización o borrado por el usuario.</td>
                     </tr>
                     <tr>
-                        <td><code>calculave_history</code></td>
-                        <td>Almacena los últimos cálculos matemáticos y conversiones realizadas por el usuario.</td>
-                        <td>Local en el dispositivo. Puede eliminarse en cualquier momento con el botón de papelera.</td>
+                        <td><code>lr_calc_history_v1</code></td>
+                        <td>Almacena hasta los últimos 15 cálculos realizados (incluyendo descuentos, IVA e IGTF).</td>
+                        <td>Local en el dispositivo. Puede eliminarse en cualquier momento desde el historial.</td>
                     </tr>
                     <tr>
                         <td><code>calculave_theme</code></td>
@@ -198,13 +198,18 @@
                         <td>Local en el dispositivo. Persiste hasta ser cambiado por el usuario.</td>
                     </tr>
                     <tr>
-                        <td><code>calculave_tip_pct</code></td>
-                        <td>Guarda el porcentaje de propina seleccionado en la calculadora de propinas.</td>
+                        <td><code>calculave_tour_done_v2</code></td>
+                        <td>Registra si el usuario ya completó u omitió la guía rápida interactiva de primera visita.</td>
+                        <td>Local en el dispositivo.</td>
+                    </tr>
+                    <tr>
+                        <td><code>calculave_installed</code></td>
+                        <td>Identifica si la app se ejecuta como PWA instalada o app nativa para ocultar avisos de instalación web.</td>
                         <td>Local en el dispositivo.</td>
                     </tr>
                     <tr>
                         <td><code>calculave_ad_interstitial_ts</code></td>
-                        <td>Control de frecuencia para limitar la aparición de anuncios intersticiales.</td>
+                        <td>Control local de frecuencia para espaciar anuncios intersticiales (actualmente desactivados).</td>
                         <td>Local en el dispositivo.</td>
                     </tr>
                 </tbody>
@@ -251,7 +256,7 @@
             </table>
         </div>
         <div class="box">
-            📡 <b>Comportamiento Offline vs Tasas Actualizadas:</b> La <strong>calculadora es 100% funcional sin conexión a internet</strong> (realiza cálculos de porcentajes, IVA, IGTF, propinas y conversiones con la última tasa guardada o con una tasa manual). Sin embargo, las <strong>tasas de cambio no se actualizan en tiempo real sin internet</strong>; para refrescar el precio del día se requiere conectividad de red activa.
+            <b>Comportamiento Offline vs Tasas Actualizadas:</b> La <strong>calculadora es 100% funcional sin conexión a internet</strong> (realiza cálculos de porcentajes, descuentos, IVA 16%, IGTF 3% sobre base + IVA, Vender USDT y conversiones con la última tasa guardada o una tasa manual). Sin embargo, las <strong>tasas de cambio no se actualizan en tiempo real sin internet</strong>; para refrescar el precio del día se requiere conectividad de red activa.
         </div>
 
         <h2>4. Permisos de la Aplicación en Android</h2>
@@ -265,7 +270,7 @@
             <li><code>android.permission.WAKE_LOCK</code>: Gestionado por Google Play Services para asegurar la finalización técnica de mediciones.</li>
         </ul>
         <div class="box">
-            🚫 <b>Declaración sobre Servicios en Primer Plano:</b> CalculaVE <strong>NO solicita ni utiliza</strong> el permiso <code>android.permission.FOREGROUND_SERVICE</code> ni ejecuta servicios continuos en primer plano. Dicho permiso ha sido suprimido de la compilación para garantizar el máximo respeto al consumo de batería y la privacidad del usuario.
+            <b>Declaración sobre Servicios en Primer Plano:</b> CalculaVE <strong>NO solicita ni utiliza</strong> el permiso <code>android.permission.FOREGROUND_SERVICE</code> ni ejecuta servicios continuos en primer plano. Dicho permiso ha sido suprimido de la compilación para garantizar el máximo respeto al consumo de batería y la privacidad del usuario.
         </div>
 
         <h2>5. Publicidad Móvil y Formulario de Seguridad de los Datos (Google AdMob)</h2>
@@ -323,7 +328,7 @@
         </ul>
 
         <div class="footer">
-            © 2026 CalculaVE · Desarrollado por <b>Luis David Rivero Carmona</b> · Todos los derechos reservados.
+            © 2027 CalculaVE · Desarrollado por <b>Luis David Rivero Carmona</b> · Todos los derechos reservados.
         </div>
     </div>
 </body>

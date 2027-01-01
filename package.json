@@ -1,6 +1,6 @@
 {
   "name": "calculave",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "CalculaVE: Calculadora venezolana de porcentajes, tasas BCV, IVA, IGTF y divisas 100% offline para Android",
   "main": "index.html",
   "scripts": {

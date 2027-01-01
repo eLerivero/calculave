@@ -1,136 +1,117 @@
-# 🧮 CalculaVE · Calculadora Venezolana de Porcentajes, Tasas & IVA
+# CalculaVE · Calculadora Venezolana de Porcentajes, Tasas & IVA
 
 [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-emerald.svg)](LICENSE)
+[![Versión](https://img.shields.io/badge/Versión-1.2.0-10b981.svg)](package.json)
 [![Autor](https://img.shields.io/badge/Autor-Luis%20David%20Rivero%20Carmona-blue.svg)](https://github.com/eLerivero)
 [![GitHub](https://img.shields.io/badge/GitHub-@eLerivero-181717?logo=github)](https://github.com/eLerivero)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Luis%20Rivero-0A66C2?logo=linkedin)](https://www.linkedin.com/in/luis-rivero-b88603241/)
-[![Modo Oscuro & Claro](https://img.shields.io/badge/Temas-Oscuro%20%7C%20Claro-purple.svg)](#-soporte-de-modo-oscuro-y-modo-claro)
-[![Offline First](https://img.shields.io/badge/Arquitectura-100%25%20Offline-success.svg)](#-arquitectura-zero-cdn--offline-first)
-[![Capacitor Android](https://img.shields.io/badge/Android-Release%20Ready%20(Capacitor%207%20%7C%20SDK%2036)-brightgreen.svg)](android/)
+[![Offline First](https://img.shields.io/badge/Arquitectura-100%25%20Offline-success.svg)](#-arquitectura-técnica)
+[![Capacitor Android](https://img.shields.io/badge/Android-Capacitor%207%20%7C%20SDK%2036-brightgreen.svg)](android/)
 
-**CalculaVE** es una aplicación de utilidades financieras y PWA diseñada para el ecosistema económico venezolano. Permite calcular porcentajes, descuentos, equivalencias cambiarias con tasas referenciales **BCV (Dólar y Euro)**, cotización **USDT (Binance P2P)** y **Dólar Paralelo**, cálculo de **IVA (16%)** e **IGTF (3%)**, operando bajo una arquitectura **offline-first** para cálculos matemáticos locales y sincronizando tasas del día mediante APIs públicas abiertas.
+**CalculaVE** es una aplicación financiera y PWA diseñada para el ecosistema económico venezolano. Combina una estética **Fintech minimalista** (iconografía vectorial SVG sin emojis, Modo Claro y Modo Oscuro con sincronización nativa de barras del sistema) con cálculo instantáneo de porcentajes, descuentos, **IVA (16%)**, **IGTF (3% sobre base + IVA)**, **USDT P2P (Compra y Venta en Binance P2P)** con brecha cambiaria y ahorro real, operando **100% offline** para cálculos locales y sincronizando tasas públicas en vivo.
 
 ---
 
-## 👨‍💻 Autor & Desarrollador Principal
+## Capturas de Pantalla (v1.2.0)
+
+| Modo Claro (Fintech) | Modo Oscuro (Fintech) | Vender USDT · Brecha | Comprar USDT · P2P | Guía Interactiva |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="store-assets/screenshot_1.png" alt="CalculaVE Modo Claro" width="180" /> | <img src="store-assets/screenshot_2.png" alt="CalculaVE Modo Oscuro" width="180" /> | <img src="store-assets/screenshot_3.png" alt="Vender USDT y Brecha" width="180" /> | <img src="store-assets/screenshot_4.png" alt="Comprar USDT Binance P2P" width="180" /> | <img src="store-assets/screenshot_5.png" alt="Guía interactiva de 5 pasos" width="180" /> |
+
+---
+
+## Autor & Desarrollador Principal
 
 - **Nombre:** Luis David Rivero Carmona
-- **Usuario GitHub:** [@eLerivero](https://github.com/eLerivero)
-- **Perfil de LinkedIn:** [linkedin.com/in/luis-rivero-b88603241](https://www.linkedin.com/in/luis-rivero-b88603241/)
+- **Portafolio Oficial:** [miportafolio-mu-three.vercel.app](https://miportafolio-mu-three.vercel.app)
+- **GitHub:** [@eLerivero](https://github.com/eLerivero)
+- **LinkedIn:** [linkedin.com/in/luis-rivero-b88603241](https://www.linkedin.com/in/luis-rivero-b88603241/)
 - **Repositorio Oficial:** [https://github.com/eLerivero/calculave](https://github.com/eLerivero/calculave)
-- **Ubicación:** Venezuela 🇻🇪
+- **Ubicación:** Caracas, Venezuela
 
 ---
 
-## ✨ Características Principales
+## Características Principales (v1.2.0)
 
-- 🌗 **Soporte Dinámico para Modo Oscuro y Modo Claro:**
-  - Selector en un toque desde la barra superior.
-  - Sincronización automática con la preferencia del sistema (`prefers-color-scheme`).
-  - Persistencia local inmediata (`localStorage`).
-  - Sin parpadeos al cargar (*Zero-FOUC*).
-  - Fondo animado en HTML5 Canvas con partículas que adaptan su tono y luminosidad.
-- 🏛️ **Conexión Multimoneda en Tiempo Real:**
-  - **Dólar BCV:** Cotización oficial publicada por el Banco Central de Venezuela.
-  - **Euro BCV:** Tasa oficial europea fijada por el BCV.
-  - **USDT Binance P2P:** Promedio en bolívares de mercado cripto peer-to-peer.
-  - **Dólar Paralelo:** Cotización referencial de mercado libre.
-  - **Tasa Personalizada:** Permite ingresar manualmente cualquier cotización deseada.
-- 📲 **Copia Rápida para Pago Móvil:**
-  - Botón integrado para copiar al portapapeles el monto exacto en Bolívares con un solo toque, listo para pegar en la app de tu banco.
-- 🧮 **Cálculo Financiero Instantáneo:**
-  - Descuentos con botones de selección rápida (5%, 10%, 15%, 20%, 25%, 30%, 50%).
-  - Cálculo simultáneo en Dólares ($) y Bolívares (Bs).
-  - Historial local de cálculos recientes con opción de limpieza.
-- 🛡️ **Privacidad Local & Monetización Transparente:**
-  - Los cálculos numéricos, porcentajes e historial residen exclusivamente en la memoria local de tu dispositivo (*Zero-Backend* para datos numéricos).
-  - Integración de **Google AdMob** con soporte de la plataforma de consentimiento **Google UMP (RGPD)**, permitiendo a los usuarios gestionar sus preferencias de privacidad publicitaria.
-
----
-
-## 🚀 Opciones de Instalación
-
-### 📱 Opción 1: Instalar como PWA en tu Teléfono (Recomendado)
-
-Funciona de inmediato sin necesidad de tienda ni cables:
-
-#### 🍏 En iPhone / iPad (iOS):
-1. Abre `index.html` en **Safari** (o la URL de tu despliegue).
-2. Toca el botón **Compartir** (icono del cuadro con flecha hacia arriba ⎋).
-3. Selecciona **"Añadir a la pantalla de inicio"** (➕).
-4. La app aparecerá en tu pantalla con su icono oficial `CalculaVE` y se abrirá en pantalla completa sin barras de navegador.
-
-#### 🤖 En Android:
-1. Abre la app en **Chrome**, **Brave** o **Edge**.
-2. Toca el botón en pantalla **"📲 Instalar como App"** o abre el menú de tres puntos `⋮` y elige **"Instalar aplicación"**.
-3. Se integrará en tu cajón de aplicaciones de Android con comportamiento idéntico a una app nativa.
+- **Diseño Fintech Minimalista (Modo Claro & Oscuro):**
+  - Interfaz limpia sin cajas anidadas en móvil, iconografía vectorial SVG (sin emojis) y tipografía numérica tabular.
+  - Sincronización nativa Edge-to-Edge de la barra de estado y barra de navegación en Android 7–16 (`WindowInsetsControllerCompat`).
+  - Persistencia inmediata en `localStorage` sin parpadeos (*Zero-FOUC*).
+- **Tasas Multimoneda en Vivo con TTL Inteligente:**
+  - **BCV (USD y Euro)**, **Dólar Paralelo**, **USDT Binance P2P (`bid` venta y `ask` compra)** y **Tasa Manual** con atajos rápidos (`+3%`, `+5%`, `+10%`).
+  - Sincronización paralela con timeout de 4.5s, respaldo automático (`open.er-api.com`), validación defensiva de rangos y caché inteligente (TTL de 5 min en apertura silenciosa + botón de refresco inmediato).
+- **Conversión, Descuentos e Impuestos Venezolanos:**
+  - Conversión bidireccional instantánea Divisa ↔ Bolívares.
+  - Panel de **% Descuento** colapsable por defecto para mantener toda la app visible en una sola pantalla.
+  - Toggles de **+ IVA 16%** e **+ IGTF 3%** (calculado sobre `subtotal + IVA` cuando ambos están activos).
+  - Historial local de hasta 15 cálculos que restaura monto, tasa, descuento e impuestos con un toque.
+- **USDT P2P · Compra, Venta y Brecha Cambiaria:**
+  - Sincronizado automáticamente con tu cálculo principal al abrir el modal.
+  - **Vender USDT:** Usa la tasa de venta (`bid`), calcula cuántos USDT vender cubriendo la comisión y muestra el **ahorro real frente a pagar en divisas en efectivo**.
+  - **Comprar USDT:** Usa la tasa de compra (`ask`), calcula los **USDT netos** a recibir tras la comisión y muestra el **costo efectivo por USDT**.
+- **Copia Rápida, Recibo Imagen y Guía Interactiva:**
+  - Copia en 1 toque para **Pago Móvil**, **Binance P2P** (formato decimal plano) o **Divisa**.
+  - Compartir por WhatsApp en 3 plantillas o como **Recibo en Imagen PNG** generado 100% offline con HTML5 Canvas.
+  - **Guía interactiva de 5 pasos** automática en la primera visita y repetible en cualquier momento.
+- **Actualizaciones Automáticas, Privacidad y Rendimiento:**
+  - **Google Play In-App Updates** (`play:app-update:2.1.0`): avisa automáticamente dentro de la app cuando existe una nueva versión disponible en Play Store.
+  - Sin cuentas ni backend propio; `allowBackup="false"`, `fullBackupContent="false"`, `dataExtractionRules`, `WebSettings` endurecidos y `network_security_config.xml` HTTPS estricto.
+  - **Google AdMob + UMP (RGPD)** con detección automática de modo prueba en builds Debug y anuncios reales en Release, sin permiso `FOREGROUND_SERVICE`.
 
 ---
 
-### 📦 Opción 2: Compilar para Android con Capacitor
+## Instalación y Compilación
 
-El proyecto cuenta con la suite de **Capacitor 7** configurada para Android (SDK 36):
+### 1. Instalar como PWA (Web / iOS / Android)
+- **iPhone / iPad:** Abre en Safari → **Compartir** → **Añadir a pantalla de inicio**.
+- **Android / Escritorio:** Abre en Chrome / Edge / Brave → **Instalar aplicación**.
 
-1. **Instalar dependencias:**
-   ```bash
-   npm install
-   ```
+### 2. Compilar para Android (Capacitor 7 · SDK 36)
 
-2. **Compilar recursos web y sincronizar con Android:**
-   ```bash
-   npm run cap:sync
-   ```
+```bash
+# Instalar dependencias
+npm install
 
-3. **Compilar AAB Release optimizado y firmado:**
-   ```bash
-   npm run build:release
-   ```
-   Genera el App Bundle para Google Play Store en:
-   `android/app/build/outputs/bundle/release/app-release.aab`
+# Construir www/ y sincronizar con el proyecto Android
+npm run cap:sync
 
-4. **O abrir en Android Studio:**
-   ```bash
-   npm run cap:android
-   ```
+# Compilar AAB y APK Release firmados y optimizados con R8
+npm run build:release
 
----
-
-## 🏗️ Arquitectura Técnica
-
+# Abrir proyecto nativo en Android Studio
+npm run cap:android
 ```
+
+Salidas generadas:
+- Google Play App Bundle: `android/app/build/outputs/bundle/release/app-release.aab`
+- APK Release firmado: `android/app/build/outputs/apk/release/app-release.apk`
+
+---
+
+## Arquitectura Técnica
+
+```text
 calculave/
-├── index.html               # Aplicación principal Zero-CDN (Dark/Light Mode)
-├── privacy.html             # Política de privacidad in-app / web oficial
-├── manifest.webmanifest     # Manifiesto PWA para instalación móvil
-├── sw.js                    # Service Worker con estrategia de caché offline
-├── capacitor.config.json    # Configuración del paquete Capacitor para Android
-├── package.json             # Dependencias, scripts y metadatos de autoría
+├── index.html               # App principal Zero-CDN (UI Fintech + JS + SVG)
+├── privacy.html             # Política de privacidad offline/web
+├── manifest.webmanifest     # Manifiesto PWA
+├── sw.js                    # Service Worker (caché calculave-v1.9)
+├── capacitor.config.json    # Configuración Capacitor (esquema HTTPS)
+├── package.json             # Dependencias y scripts de build/release (v1.2.0)
+├── app-ads.txt              # Verificación oficial de Google AdMob
+├── store-assets/            # Capturas oficiales v1.2.0 y assets de Play Store
 ├── scripts/
-│   └── build.js             # Script de construcción que prepara la carpeta www/
-├── www/                     # Salida empaquetada para Capacitor y despliegues web
-├── android/                 # Proyecto Android nativo (Gradle + Capacitor Core)
-├── docs-obsidian/           # Bóveda completa de documentación técnica en Obsidian
-│   ├── 00 - Indice General (MOC).md
-│   ├── 01 - Arquitectura y Filosofía Zero-CDN.md
-│   ├── 02 - Integración de APIs BCV, Euro, USDT y Paralelo.md
-│   ├── 03 - Generación de APK para Android (Capacitor).md
-│   ├── 04 - Instalación en iPhone y Dispositivos iOS.md
-│   ├── 05 - Estrategia de Caché Local y Modo Offline.md
-│   ├── 06 - Manual de Usuario y Casos de Uso.md
-│   └── 07 - Soporte de Modo Oscuro y Modo Claro.md
-└── PRIVACY_POLICY.md        # Declaración de Seguridad de Datos para Google Play
+│   ├── build.js             # Empaquetado a www/
+│   └── generar-keystore.sh  # Generación de keystore de producción
+├── www/                     # Salida generada (no editar manualmente)
+├── android/                 # Proyecto nativo Android (Gradle, R8, MainActivity.java)
+├── docs-obsidian/           # Documentación técnica detallada
+└── PRIVACY_POLICY.md        # Declaración y guía Data Safety para Google Play
 ```
 
 ---
 
-## 📚 Documentación Técnica en Obsidian
+## Licencia
 
-El repositorio incluye una **Bóveda técnica completa para Obsidian** dentro del directorio `docs-obsidian/`. Puedes abrir esta carpeta directamente desde Obsidian para navegar por el mapa interactivo de notas interconectadas (MOC), diagramas de arquitectura en Mermaid y manuales de usuario.
-
----
-
-## 📄 Licencia
-
-Este proyecto está distribuido bajo la licencia **MIT**. Consulta el archivo `LICENSE` para más detalles.
-
-Desarrollado con dedicación por **[Luis David Rivero Carmona](https://github.com/eLerivero)**.
+Distribuido bajo licencia **MIT**. Consulta [LICENSE](LICENSE) para más detalles.
+Desarrollado por **[Luis David Rivero Carmona](https://github.com/eLerivero)**.

@@ -24,13 +24,15 @@
 # Reglas de Seguridad y Ofuscación CalculaVE
 # ==========================================
 
-# 1. Preservar plugins y puente Capacitor nativo
--keep public class * extends com.getcapacitor.Plugin
--keep public class com.getcapacitor.** { *; }
+# 1. Preservar plugins Capacitor y puente JS propio (las consumer rules de Capacitor/AdMob cubren el resto)
+-keep public class * extends com.getcapacitor.Plugin { *; }
+-keep @com.getcapacitor.annotation.CapacitorPlugin public class * { *; }
+-keepclassmembers class com.elerivero.calculave.** {
+    @android.webkit.JavascriptInterface <methods>;
+}
 
-# 2. Preservar Google Mobile Ads (AdMob)
--keep public class com.google.android.gms.ads.** { *; }
--keep public class com.getcapacitor.community.admob.** { *; }
+# 2. Preservar clase puente del plugin AdMob (el SDK play-services-ads aporta sus propias consumer rules)
+-keep public class com.getcapacitor.community.admob.AdMob { *; }
 
 # 3. Eliminar llamadas a Logcat en compilación de Producción
 -assumenosideeffects class android.util.Log {
